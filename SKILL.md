@@ -7,6 +7,8 @@ description: Capture screenshots or control the local Debian GNOME Wayland deskt
 
 Use a dedicated app connector first when it covers the task. Run only the requested desktop actions.
 
+Scope: this skill drives a local GNOME Wayland session (portal, `wl-copy`). Headless or X11 machines use their own built-in computer-use tool instead; do not run `dctl.sh` or `quickshot.py` there.
+
 ## Screenshot only ("แคป")
 1. Run `/usr/bin/python3 -I "$HOME/.claude/skills/debian-desktop-control/scripts/quickshot.py" /absolute/private/out.png`. If it fails with `portal denied or timed out` (no GNOME dialog appears), fall back to `dctl.sh start`, `dctl.sh send "shot @s /absolute/private/out.png"`, then `dctl.sh stop` instead of asking the user to click a missing prompt.
 2. Open the PNG. Stop: do not press keys, click, launch apps or start input control.
